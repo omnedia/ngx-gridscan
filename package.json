@@ -1,0 +1,26 @@
+{
+  "name": "@omnedia/ngx-gridscan",
+  "description": "An angular component library to create an animated grid scan background.",
+  "version": "4.0.0",
+  "peerDependencies": {
+    "@angular/common": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "three": "^0.177.0"
+  },
+  "dependencies": {
+    "tslib": "^2.3.0"
+  },
+  "sideEffects": false,
+  "keywords": [
+    "npm",
+    "background",
+    "animation",
+    "grid",
+    "tunnel"
+  ],
+  "repository": {
+    "url": "https://github.com/omnedia/ngx-gridscan"
+  },
+  "author": "Markus Block (markus.block@omnedia.com)",
+  "license": "MIT"
+}

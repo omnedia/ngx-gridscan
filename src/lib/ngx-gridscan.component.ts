@@ -1,35 +1,10 @@
-import {
-  AfterViewInit,
-  ChangeDetectionStrategy,
-  Component,
-  DestroyRef,
-  ElementRef,
-  Inject,
-  Input,
-  NgZone,
-  OnChanges,
-  OnDestroy,
-  PLATFORM_ID,
-  SimpleChanges,
-  ViewChild,
-  inject,
-} from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, ElementRef, Inject, inject, Input, NgZone, OnChanges, OnDestroy, PLATFORM_ID, SimpleChanges, ViewChild, } from '@angular/core';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
 
 import * as THREE from 'three';
-import {
-  BloomEffect,
-  ChromaticAberrationEffect,
-  EffectComposer,
-  EffectPass,
-  RenderPass,
-} from 'postprocessing';
+import { BloomEffect, ChromaticAberrationEffect, EffectComposer, EffectPass, RenderPass, } from 'postprocessing';
 
-import {
-  GridScanDirection,
-  GridScanLineStyle,
-  NgxGridscanStyle,
-} from './ngx-gridscan.types';
+import { GridScanDirection, GridScanLineStyle, NgxGridscanStyle, } from './ngx-gridscan.types';
 
 @Component({
   selector: 'om-gridscan',
@@ -40,9 +15,8 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class NgxGridscanComponent
-  implements AfterViewInit, OnChanges, OnDestroy
-{
-  @ViewChild('gridScanContainer', { static: true })
+  implements AfterViewInit, OnChanges, OnDestroy {
+  @ViewChild('gridScanContainer', {static: true})
   private containerRef!: ElementRef<HTMLElement>;
 
   @Input() enablePointer = false;
@@ -386,7 +360,8 @@ void main(){
 }
 `;
 
-  constructor(@Inject(PLATFORM_ID) platformId: object) {}
+  constructor(@Inject(PLATFORM_ID) platformId: object) {
+  }
 
   ngAfterViewInit(): void {
     if (!this.isBrowser) return;
@@ -488,7 +463,7 @@ void main(){
   }
 
   private initThree(container: HTMLElement): void {
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
     this.renderer = renderer;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -509,27 +484,27 @@ void main(){
           renderer.getPixelRatio()
         ),
       },
-      iTime: { value: 0 },
-      uSkew: { value: new THREE.Vector2(0, 0) },
-      uTilt: { value: 0 },
-      uYaw: { value: 0 },
-      uLineThickness: { value: this.lineThickness },
-      uLinesColor: { value: this.srgbColor(this.linesColor) },
-      uScanColor: { value: this.srgbColor(this.scanColor) },
-      uGridScale: { value: this.gridScale },
-      uLineStyle: { value: this.lineStyleToNumber(this.lineStyle) },
-      uLineJitter: { value: Math.max(0, Math.min(1, this.lineJitter)) },
-      uScanOpacity: { value: this.scanOpacity },
-      uNoise: { value: this.noiseIntensity },
-      uBloomOpacity: { value: this.bloomIntensity },
-      uScanGlow: { value: this.scanGlow },
-      uScanSoftness: { value: this.scanSoftness },
-      uPhaseTaper: { value: this.scanPhaseTaper },
-      uScanDuration: { value: this.scanDuration },
-      uScanDelay: { value: this.scanDelay },
-      uScanDirection: { value: this.scanDirectionToNumber(this.scanDirection) },
-      uScanStarts: { value: new Array(this.MAX_SCANS).fill(0) },
-      uScanCount: { value: 0 },
+      iTime: {value: 0},
+      uSkew: {value: new THREE.Vector2(0, 0)},
+      uTilt: {value: 0},
+      uYaw: {value: 0},
+      uLineThickness: {value: this.lineThickness},
+      uLinesColor: {value: this.srgbColor(this.linesColor)},
+      uScanColor: {value: this.srgbColor(this.scanColor)},
+      uGridScale: {value: this.gridScale},
+      uLineStyle: {value: this.lineStyleToNumber(this.lineStyle)},
+      uLineJitter: {value: Math.max(0, Math.min(1, this.lineJitter))},
+      uScanOpacity: {value: this.scanOpacity},
+      uNoise: {value: this.noiseIntensity},
+      uBloomOpacity: {value: this.bloomIntensity},
+      uScanGlow: {value: this.scanGlow},
+      uScanSoftness: {value: this.scanSoftness},
+      uPhaseTaper: {value: this.scanPhaseTaper},
+      uScanDuration: {value: this.scanDuration},
+      uScanDelay: {value: this.scanDelay},
+      uScanDirection: {value: this.scanDirectionToNumber(this.scanDirection)},
+      uScanStarts: {value: new Array(this.MAX_SCANS).fill(0)},
+      uScanCount: {value: 0},
     };
 
     const material = new THREE.ShaderMaterial({
@@ -608,7 +583,7 @@ void main(){
       const tiltSm = this.smoothDampFloat(
         this.tiltCurrent,
         this.tiltTarget,
-        { v: this.tiltVel },
+        {v: this.tiltVel},
         this.smoothTime,
         this.maxSpeed,
         dt
@@ -619,7 +594,7 @@ void main(){
       const yawSm = this.smoothDampFloat(
         this.yawCurrent,
         this.yawTarget,
-        { v: this.yawVel },
+        {v: this.yawVel},
         this.smoothTime,
         this.maxSpeed,
         dt
@@ -737,7 +712,7 @@ void main(){
     container.addEventListener('mouseleave', onLeave);
     if (this.scanOnClick) container.addEventListener('click', onClick);
 
-    (container as any).__gsHandlers = { onMove, onEnter, onLeave, onClick };
+    (container as any).__gsHandlers = {onMove, onEnter, onLeave, onClick};
   }
 
   private teardownInteractionHandlers(container: HTMLElement): void {
@@ -906,7 +881,7 @@ void main(){
       out = originalTo;
       velRef.v = 0;
     }
-    return { value: out, v: velRef.v };
+    return {value: out, v: velRef.v};
   }
 
   private lineStyleToNumber(style: GridScanLineStyle): number {

@@ -7,9 +7,12 @@
 This library is part of the NGXUI ecosystem.
 View all components at **[https://ngxui.com](https://ngxui.com)**.
 
-`@omnedia/ngx-gridscan` provides a fully GPU‑driven 3D grid scan effect powered by WebGL shaders and optional post‑processing. It supports dynamic parallax via mouse or gyroscope input and animated scan waves with customizable behavior.
+`@omnedia/ngx-gridscan` provides a fully GPU‑driven 3D grid scan effect powered by WebGL shaders and optional
+post‑processing. It supports dynamic parallax via mouse or gyroscope input and animated scan waves with customizable
+behavior.
 
-The component is designed as a highly optimized standalone Angular 21 component, SSR‑safe, zone‑less compatible, and suitable for backgrounds, hero sections, or interactive UI elements.
+The component is designed as a highly optimized standalone Angular 21 component, SSR‑safe, zone‑less compatible, and
+suitable for backgrounds, hero sections, or interactive UI elements.
 
 ## Features
 
@@ -23,7 +26,7 @@ The component is designed as a highly optimized standalone Angular 21 component,
 ## Installation
 
 ```bash
-npm install @omnedia/ngx-gridscan three
+npm install @omnedia/ngx-gridscan three postprocessing
 ```
 
 ## Usage
@@ -31,7 +34,7 @@ npm install @omnedia/ngx-gridscan three
 Import the component:
 
 ```ts
-import {NgxGridscanComponent} from '@omnedia/ngx-gridscan';
+import { NgxGridscanComponent } from '@omnedia/ngx-gridscan';
 
 @Component({
   ...,
@@ -143,20 +146,20 @@ Use it in your template:
 
 ```css
 .gridscan-demo {
-  border-radius: 12px;
-  overflow: hidden;
+    border-radius: 12px;
+    overflow: hidden;
 }
 
 .demo-text {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
-  font-size: 2rem;
-  font-weight: 600;
-  pointer-events: none;
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 2rem;
+    font-weight: 600;
+    pointer-events: none;
 }
 ```
 

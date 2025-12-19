@@ -1,7 +1,7 @@
 {
   "name": "@omnedia/ngx-gridscan",
   "description": "An angular component library to create an animated grid scan background.",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "peerDependencies": {
     "@angular/common": "^21.0.0",
     "@angular/core": "^21.0.0",

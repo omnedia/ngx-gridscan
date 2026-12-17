@@ -11,7 +11,7 @@ View all components at **[https://ngxui.com](https://ngxui.com)**.
 post‑processing. It supports dynamic parallax via mouse or gyroscope input and animated scan waves with customizable
 behavior.
 
-The component is designed as a highly optimized standalone Angular 21 component, SSR‑safe, zone‑less compatible, and
+The component is designed as a highly optimized standalone Angular 22 component, SSR‑safe, zone‑less compatible, and
 suitable for backgrounds, hero sections, or interactive UI elements.
 
 ## Features
@@ -21,7 +21,7 @@ suitable for backgrounds, hero sections, or interactive UI elements.
 * Pointer and gyroscope interaction (optional)
 * Optional bloom + chromatic aberration post‑processing
 * SSR‑safe and zone‑less compatible
-* Standalone Angular 21 component
+* Standalone Angular 22 component
 
 ## Installation
 
